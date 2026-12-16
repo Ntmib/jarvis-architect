@@ -43,3 +43,10 @@ knowledge/**
 
 bot/node_modules/
 .media/
+
+# Local learner profile, content drafts and private notes
+/local/
+.env.*
+!.env.example
+!knowledge/bot-prompts.md
+!knowledge/ai-marketer-bot.md
