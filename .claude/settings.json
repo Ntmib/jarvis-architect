@@ -40,8 +40,5 @@
     ],
     "defaultMode": "default"
   },
-  "effortLevel": "xhigh",
-  "enabledPlugins": {
-    "superpowers@claude-plugins-official": true
-  }
+  "effortLevel": "xhigh"
 }

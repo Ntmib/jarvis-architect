@@ -2028,8 +2028,6 @@ const ENV_FILE = join(DATA_DIR, ".env");
 const REAUTH_LOG_FILE = join(DATA_DIR, ".reauth.log");
 const REAUTH_NOTIFY_FILE = join(DATA_DIR, ".reauth-pending-notify.json");
 const CREDENTIALS_FILE = join(AGENT_HOME, ".claude", ".credentials.json");
-const STEP5_AUTHORIZE_IMG = join(import.meta.dirname, "images", "step5_claude_authorize.png");
-const STEP5_ERROR_IMG = join(import.meta.dirname, "images", "step5_browser_error.png");
 const REAUTH_TIMEOUT_MS = 10 * 60 * 1000;
 
 // userId → { codeVerifier, state, timer } для активного PKCE-флоу (живёт 10 мин)
@@ -2067,23 +2065,6 @@ async function startReauthFlow(ctx) {
 
   reauthSessions.set(userId, { codeVerifier, state: stateValue, timer });
   appendReauthLog(`flow started for user ${userId}`);
-
-  try {
-    if (existsSync(STEP5_AUTHORIZE_IMG)) {
-      await ctx.replyWithPhoto(new InputFile(STEP5_AUTHORIZE_IMG), {
-        caption: "Шаг 1: откроется страница Claude — войди в аккаунт и нажми <b>Authorize</b>",
-        parse_mode: "HTML",
-      });
-    }
-    if (existsSync(STEP5_ERROR_IMG)) {
-      await ctx.replyWithPhoto(new InputFile(STEP5_ERROR_IMG), {
-        caption: "Шаг 2: в браузере появится <b>ошибка</b> — это нормально. Скопируй ВЕСЬ адрес из адресной строки и пришли сюда сообщением.",
-        parse_mode: "HTML",
-      });
-    }
-  } catch (e) {
-    console.warn("[reauth] photo send failed:", e.message);
-  }
 
   const kb = new InlineKeyboard()
     .url("🔗 Авторизоваться в Claude", authUrl)

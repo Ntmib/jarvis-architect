@@ -24,6 +24,14 @@ if memory_dir.exists():
             + ", ".join(unexpected_memory)
         )
 
+for name in ("step5_claude_authorize.png", "step5_browser_error.png"):
+    path = ROOT / "bot" / "images" / name
+    if path.exists():
+        errors.append(f"Скриншот авторизации в публичном шаблоне: {path.relative_to(ROOT)}")
+
+if (ROOT / "local").exists():
+    errors.append("В публичном шаблоне есть папка личного профиля local/")
+
 settings_path = ROOT / ".claude" / "settings.json"
 try:
     settings = json.loads(settings_path.read_text(encoding="utf-8"))
@@ -43,6 +51,7 @@ else:
         errors.append("Нельзя отключать предупреждение опасного режима")
 
 required_ignores = {
+    "/local/",
     "SOUL.md",
     "MEMORY.md",
     "GOALS.md",

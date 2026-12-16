@@ -45,8 +45,7 @@ CORE_FILES="index.js secrets-menu.js voice-helper.js package.json VERSION agent-
 LIB_FILES="lib/db.js lib/embeddings.js lib/memory-indexer.js lib/memory-search.js lib/claude-oauth.js lib/env-write.js"
 SCRIPT_FILES="scripts/manage-schedule.js scripts/memory-search.js scripts/reindex.js"
 MIGRATION_FILES="migrations/001_memory_index.sql"
-IMAGES_FILES="images/step5_claude_authorize.png images/step5_browser_error.png"
-ALL_FILES="$CORE_FILES $LIB_FILES $SCRIPT_FILES $MIGRATION_FILES $IMAGES_FILES update-bot.sh"
+ALL_FILES="$CORE_FILES $LIB_FILES $SCRIPT_FILES $MIGRATION_FILES update-bot.sh"
 
 # Step 1: Download all files to temp directory
 TMP_DIR=$(mktemp -d)
