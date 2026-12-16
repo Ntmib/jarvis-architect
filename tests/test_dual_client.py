@@ -12,9 +12,10 @@ class DualClientTests(unittest.TestCase):
     def read(self, path):
         return (ROOT / path).read_text(encoding='utf-8')
 
-    def test_clients_share_one_entry_and_profile(self):
+    def test_codex_profile_layout_and_legacy_claude_teacher_path(self):
         rules = self.read('AGENTS.md')
-        self.assertIn('@AGENTS.md', self.read('CLAUDE.md'))
+        self.assertIn('INSTALL.md', self.read('CLAUDE.md'))
+        self.assertIn('docs/INSTALL-CODEX.md', rules)
         for target in ('local/USER.md', 'local/MEMORY.md', 'local/GOALS.md',
                        'local/knowledge/', 'local/memory/', 'docs/MIGRATE-LOCAL.md'):
             self.assertIn(target, rules)
@@ -35,11 +36,12 @@ class DualClientTests(unittest.TestCase):
     def test_knowledge_and_legacy_install_remain_available(self):
         for name in ('bot-prompts.md', 'ai-marketer-bot.md'):
             self.assertTrue((ROOT / 'knowledge' / name).is_file())
-        guide = self.read('INSTALL.md')
+        guide = self.read('docs/INSTALL-CODEX.md')
+        self.assertIn('npx degit Ntmib/jarvis-architect .', self.read('INSTALL.md'))
         self.assertIn('npx degit Ntmib/jarvis-architect .', guide)
         self.assertNotIn('git add -A', guide)
         self.assertNotIn('for FILE in INSTALL.md README.md', guide)
-        for token in ('INSTALL.md', 'AGENTS.md', 'server/INSTALL-SERVER.md', 'docs/MIGRATE-LOCAL.md'):
+        for token in ('INSTALL.md', 'docs/INSTALL-CODEX.md', 'AGENTS.md', 'server/INSTALL-SERVER.md', 'docs/MIGRATE-LOCAL.md'):
             self.assertIn(token, self.read('README.md'))
 
     def test_private_paths_ignored_but_release_files_are_not(self):
