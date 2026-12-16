@@ -485,7 +485,7 @@ Claude знает его идеально
 После создания текстового файла:
 
 ```bash
-cd "/Users/macbookledovskih/Documents/Projects/Помощник/Разработка презентаций и уроков"
+cd "./"
 
 # Дизайн по умолчанию:
 ./convert_google.sh "файл.txt" "Название презентации"
@@ -519,7 +519,7 @@ cd "/Users/macbookledovskih/Documents/Projects/Помощник/Разработ
 Извлекает текст из существующей Google Slides презентации в формат `===SLIDE===`:
 
 ```bash
-cd "/Users/macbookledovskih/Documents/Projects/Помощник/Разработка презентаций и уроков"
+cd "./"
 
 # Вся презентация:
 ./extract_google.sh "https://docs.google.com/presentation/d/ID/edit"

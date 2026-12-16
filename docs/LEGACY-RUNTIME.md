@@ -1,3 +1,3 @@
 # Прежний серверный сценарий
 
-Выпуск для Codex не меняет прежние инструкции [Claude Code](../CLAUDE.md) и [установку на сервер](../server/INSTALL-SERVER.md). Telegram и VPS не нужны для локального запуска Codex.
+[Руководство для VPS](../server/INSTALL-SERVER.md) описывает перенос общей памяти. [Правила прежнего Telegram-режима](../server/TELEGRAM-RUNTIME.md) подключаются только в отдельном Telegram-workspace. Проектные клиенты используют общие правила из [AGENTS.md](../AGENTS.md).
